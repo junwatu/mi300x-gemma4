@@ -1,0 +1,14 @@
+# Stack used for GGUF conversion + quantization on the droplet.
+# Run AFTER training is done — these will downgrade torch to CPU (don't share venv with training, or be ready to re-install rocm wheel).
+#
+# Required: clone llama.cpp, build llama-quantize. See PLAYBOOK Phase 8.
+# IMPORTANT: also `pip uninstall torchvision torchaudio` if they're rocm-pinned —
+# version mismatch between rocm-torchvision and cpu-torch breaks transformers imports.
+
+torch==2.6.0+cpu  # comes from llama.cpp's requirements-convert_hf_to_gguf.txt
+transformers==5.5.1
+gguf==0.19.0
+numpy==1.26.4
+protobuf==4.25.9
+sentencepiece==0.2.1
+huggingface_hub==1.14.0  # newer client OK here, hf upload command works on 0.36+
